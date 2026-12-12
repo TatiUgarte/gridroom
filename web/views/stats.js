@@ -2,7 +2,7 @@
 import { S } from '../store.js';
 import { teamInfo } from '../../lib/util.js';
 import { pointsSeries, driverStats, headToHead, niceScale } from '../../lib/stats.js';
-import { esc, light, carNumber, champTabs } from '../ui.js';
+import { esc, carNumber, champTabs } from '../ui.js';
 
 /** @param {HTMLElement} main @param {string[]} params */
 export function stats(main, params) {
@@ -27,20 +27,21 @@ export function stats(main, params) {
       `<option value="${esc(d.key)}" ${d.key === sel ? 'selected' : ''} ${d.key === other ? 'disabled' : ''}>${d.pos}. ${esc(d.name)}</option>`).join('');
     const side = (/** @type {typeof A} */ D, /** @type {string} */ c, /** @type {'l'|'r'} */ s, /** @type {string} */ other) => {
       const [first, ...rest] = D.name.split(' ');
+      const last = rest.join(' ') || first;
       const n = carNumber(D);
       const meta = [esc(teamInfo(D.team).name), n == null ? '' : String(n)];
       return `<label class="pick ${s}" style="--c:${esc(c)}">
-        <span class="fn">${esc(first)}</span><span class="ln">${esc(rest.join(' ') || first)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span>
-        <span class="meta">${(s === 'r' ? meta.reverse() : meta).filter(Boolean).join(' <i>|</i> ')}</span>
+        <span class="fn">${esc(first)}</span><span class="ln" style="--len:${last.length}">${esc(last)}</span>
+        <span class="meta">${(s === 'r' ? meta.reverse() : meta).filter(Boolean).join(' <i>|</i> ')}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span>
         <select aria-label="Cambiar piloto ${s === 'l' ? 'de la izquierda' : 'de la derecha'}" data-side="${s}">${opts(D.key, other)}</select>
       </label>`;
     };
-    const plate = (/** @type {typeof A} */ D, /** @type {string} */ c) =>
-      `<div class="plate ${light(c) ? 'dark-text' : ''}" style="--team:${esc(c)}" aria-hidden="true">${esc(carNumber(D) ?? D.code)}</div>`;
+    const ghost = (/** @type {typeof A} */ D, /** @type {'l'|'r'} */ s) => `<span class="half ${s}" aria-hidden="true"><span class="ghost">${esc(carNumber(D) ?? D.code)}</span></span>`;
 
     box.innerHTML = `
       <section class="duel" style="--a:${esc(ca)};--b:${esc(cb)}" aria-label="Elegí los dos pilotos">
-        <div class="duel-hero">${plate(A, ca)}${plate(B, cb)}</div>
+        <div class="duel-hero">${ghost(A, 'l')}${ghost(B, 'r')}<span class="stripe" aria-hidden="true"></span>
+          <a class="chip-btn l" href="#/piloto/${esc(a)}">Ver ficha</a><a class="chip-btn r" href="#/piloto/${esc(b)}">Ver ficha</a></div>
         <div class="duel-names">${side(A, ca, 'l', b)}<span class="vs">VS</span>${side(B, cb, 'r', a)}</div>
       </section>
       <p class="small dim" style="margin:8px 4px 0">Tocá un nombre para cambiar de piloto.</p>
@@ -103,7 +104,7 @@ function statRow(label, x, y, ca, cb, low, fmt = (v) => String(v ?? 0)) {
 }
 
 /** Gráfico de líneas acumulado. @param {NonNullable<typeof S.model>} m @param {[string,string][]} series [clave, color] @param {number} W ancho real en px */
-function chart(m, series, W) {
+export function chart(m, series, W) {
   const data = series.map(([k, c]) => ({ c, pts: pointsSeries(m, k) }));
   const rounds = data[0].pts.map((p) => p.round);
   if (!rounds.length) return `<div class="chart-empty">El gráfico arranca con la primera carrera (${esc(m.calendar[0].short)}).</div>`;

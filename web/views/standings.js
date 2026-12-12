@@ -25,7 +25,7 @@ export function standings(main) {
     const max = Math.max(1, ...list.map((c) => c.max));
     /** @type {HTMLElement} */ (document.getElementById('tbl')).innerHTML = `<div class="tw"><table class="t"><thead><tr><th>Pos</th><th>${isD ? 'Piloto' : 'Equipo'}</th>${isD ? '<th class="hide-sm">Cód.</th>' : ''}<th class="n hide-sm">Vict.</th><th class="n">Pts</th><th class="n hide-sm">Máx.</th><th class="hide-sm" style="width:22%">Margen</th><th>Estado</th></tr></thead><tbody>${list.map((c) => {
       const color = teamInfo(isD ? /** @type {any} */ (c).team : c.key).color;
-      return `<tr class="${m.started && !c.alive ? 'out' : ''}"><td class="p">${c.pos}</td><td>${isD ? driverCell(/** @type {any} */ (c)) : teamCell(c.key)}</td>${isD ? `<td class="hide-sm code">${esc(/** @type {any} */ (c).code)}</td>` : ''}<td class="n hide-sm">${c.wins}</td><td class="n"><b>${c.pts}</b></td><td class="n hide-sm muted">${c.max}</td><td class="hide-sm"><div class="bar" title="Actual y máximo posible"><u style="width:${(c.max / max) * 100}%"></u><i style="width:${(c.pts / max) * 100}%;background:${esc(color)}"></i></div></td><td>${badge(c, m.started)}</td></tr>`;
+      return `<tr class="${m.started && !c.alive ? 'out' : ''}"><td class="p">${c.pos}</td><td>${isD ? `<a class="rowlink" href="#/piloto/${esc(c.key)}">${driverCell(/** @type {any} */ (c))}</a>` : teamCell(c.key)}</td>${isD ? `<td class="hide-sm code">${esc(/** @type {any} */ (c).code)}</td>` : ''}<td class="n hide-sm">${c.wins}</td><td class="n"><b>${c.pts}</b></td><td class="n hide-sm muted">${c.max}</td><td class="hide-sm"><div class="bar" title="Actual y máximo posible"><u style="width:${(c.max / max) * 100}%"></u><i style="width:${(c.pts / max) * 100}%;background:${esc(color)}"></i></div></td><td>${badge(c, m.started)}</td></tr>`;
     }).join('')}</tbody></table></div>`;
   };
   main.innerHTML = `
@@ -34,7 +34,7 @@ export function standings(main) {
     <p class="lead" id="sum"></p>
     ${tabs('ktabs', [['driver', 'Pilotos'], ['team', 'Constructores']], kind)}
     <div id="tbl"></div>
-    <p class="small dim" style="margin-top:12px">«Máx.» es lo máximo que puede llegar a tener ganando todo lo que queda (un equipo, haciendo 1-2). «Con chances» significa que puede terminar adelante de cada rival por separado: es una condición necesaria, no una garantía. Con empate en puntos desempatan las victorias, después los 2.º puestos, y así.</p>`;
+    <p class="small dim" style="margin-top:12px">Tocá un piloto para ver su ficha. «Máx.» es lo máximo que puede llegar a tener ganando todo lo que queda (un equipo, haciendo 1-2). «Con chances» significa que puede terminar adelante de cada rival por separado: es una condición necesaria, no una garantía. Con empate en puntos desempatan las victorias, después los 2.º puestos, y así.</p>`;
   /** @type {HTMLElement} */ (document.getElementById('ktabs')).addEventListener('click', (e) => {
     const b = /** @type {HTMLElement} */ (e.target).closest('button'); if (!b) return;
     kind = String(b.dataset.tab);
@@ -44,11 +44,11 @@ export function standings(main) {
   draw();
 }
 
-/** @param {HTMLElement} main */
-export function calculator(main) {
+/** @param {HTMLElement} main @param {string[]} [params] */
+export function calculator(main, params = []) {
   const m = /** @type {NonNullable<typeof S.model>} */ (S.model);
   let kind = /** @type {'driver'|'team'} */ ('driver');
-  let key = m.drivers.find((d) => d.key === 'colapinto')?.key ?? m.drivers[0].key;
+  let key = m.drivers.find((d) => d.key === params[0])?.key ?? m.drivers.find((d) => d.key === 'colapinto')?.key ?? m.drivers[0].key;
   const roundName = (/** @type {number|null} */ r) => r == null ? '' : esc(m.calendar.find((e) => e.round === r)?.short ?? `fecha ${r}`);
 
   const draw = () => {

@@ -28,11 +28,12 @@ test('la evolución termina en los puntos sumados de carreras y sprints', () => 
 test('estadísticas y duelo son coherentes', () => {
   const [a, b] = mid.drivers;
   const sa = driverStats(mid, a.key);
+  assert.ok(sa.avg !== null && sa.avg >= 1 && sa.avg <= 22);
   assert.ok(sa.wins <= sa.podiums && sa.podiums <= sa.top10 && sa.top10 <= sa.starts);
   const h = headToHead(mid, a.key, b.key);
   const both = [...mid.races.values()].filter((r) => r.rows.some((x) => x.key === a.key) && r.rows.some((x) => x.key === b.key)).length;
   assert.equal(h.race[0] + h.race[1], both);
-  assert.deepEqual(driverStats(pre, pre.drivers[0].key), { pos: 1, pts: 0, wins: 0, podiums: 0, poles: 0, top10: 0, sprintWins: 0, dnf: 0, best: null, starts: 0 });
+  assert.deepEqual(driverStats(pre, pre.drivers[0].key), { pos: 1, pts: 0, wins: 0, podiums: 0, poles: 0, top10: 0, sprintWins: 0, dnf: 0, best: null, starts: 0, avg: null });
   assert.deepEqual(pointsSeries(pre, a.key), []);
 });
 

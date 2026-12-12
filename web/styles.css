@@ -215,24 +215,65 @@ details.cmp summary::-webkit-details-marker { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- duelo ---------- */
-.duel { position: relative; overflow: hidden; border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--line); }
-.duel-hero { position: relative; height: 190px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 clamp(18px, 7vw, 56px) 22px;
-  background: linear-gradient(180deg, transparent 35%, var(--card) 100%), linear-gradient(90deg, color-mix(in srgb, var(--a) 62%, #0B0B0C) 0%, #141416 50%, color-mix(in srgb, var(--b) 62%, #0B0B0C) 100%); }
-.plate { width: clamp(96px, 26vw, 132px); aspect-ratio: 1; border-radius: 26px; background: var(--team); color: #fff; display: grid; place-items: center;
-  font-weight: 900; font-stretch: 125%; font-size: clamp(46px, 12vw, 64px); letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
-  box-shadow: 0 18px 40px color-mix(in srgb, var(--team) 40%, transparent), inset 0 -10px 24px rgba(0, 0, 0, .18); }
-.plate.dark-text { color: var(--bg); }
-.duel-names { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 14px 18px 18px; }
-.vs { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line2); font-weight: 900; font-stretch: 118%; font-size: 17px; }
-.pick { position: relative; display: flex; flex-direction: column; gap: 1px; cursor: pointer; min-width: 0; }
+.duel { position: relative; overflow: hidden; border-radius: var(--radius-card); border: 1px solid var(--line);
+  background: linear-gradient(180deg, transparent 40%, var(--card) 78%), linear-gradient(90deg, color-mix(in srgb, var(--a) 70%, #0B0B0C) 0%, color-mix(in srgb, var(--a) 30%, #121214) 40%, color-mix(in srgb, var(--b) 30%, #121214) 60%, color-mix(in srgb, var(--b) 70%, #0B0B0C) 100%); }
+.duel-hero { position: relative; height: 170px; overflow: hidden; }
+/* Número de auto gigante, calado y en itálica, como en la ficha. */
+.ghost { position: absolute; top: -18px; font-weight: 900; font-stretch: 125%; font-size: 190px; line-height: 1; letter-spacing: -0.04em; color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, .42); transform: skewX(-12deg); pointer-events: none; font-variant-numeric: tabular-nums; }
+.duel .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+.duel .half.l { left: 0; } .duel .half.r { right: 0; }
+.duel .ghost { font-size: 150px; top: 4px; }
+.duel .half.l .ghost { left: 10px; } .duel .half.r .ghost { right: 14px; }
+.stripe { position: absolute; left: -10%; right: -10%; top: 58%; height: 34px; transform: rotate(-9deg); pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .22) 0 70%, transparent 70% 78%, rgba(255, 255, 255, .16) 78% 86%, transparent 86%); }
+.chip-btn { position: absolute; top: 14px; padding: 7px 13px; border-radius: 999px; background: rgba(0, 0, 0, .3); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.chip-btn.l { left: 14px; } .chip-btn.r { right: 14px; }
+.duel-names { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 8px; padding: 0 16px 18px; margin-top: -36px; }
+.vs { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line2); font-weight: 900; font-stretch: 118%; font-size: 16px; margin-bottom: 18px; }
+.pick { position: relative; display: flex; flex-direction: column; gap: 2px; cursor: pointer; min-width: 0; container-type: inline-size; }
 .pick.r { align-items: flex-end; text-align: right; }
-.pick .fn { color: var(--muted); font-size: 16px; font-stretch: 110%; }
-.pick .ln { font-size: clamp(20px, 5.6vw, 26px); font-weight: 900; font-stretch: 118%; line-height: 1.1; display: flex; align-items: center; gap: 4px; max-width: 100%; }
-.pick .ln svg { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.6; }
-.pick .meta { color: var(--c); font-size: 14px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.pick .meta i { font-style: normal; opacity: .6; margin: 0 2px; }
+.pick .fn { color: rgba(245, 245, 247, .75); font-size: 15px; font-stretch: 110%; }
+/* El apellido se achica según su largo para no cortarse nunca. */
+.pick .ln { display: block; max-width: 100%; white-space: nowrap; text-transform: uppercase; font-weight: 900; font-stretch: 118%; line-height: 1.02; letter-spacing: -0.01em;
+  font-size: min(26px, calc(100cqw / (var(--len, 8) * 0.92))); overflow: hidden; text-overflow: ellipsis; }
+.pick .meta { display: flex; align-items: center; gap: 4px; color: var(--c); font-size: 13px; font-weight: 700; margin-top: 3px; white-space: nowrap; }
+.pick .meta i { font-style: normal; opacity: .6; }
+.pick .meta svg { width: 13px; height: 13px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.6; }
 .pick select { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 16px; }
 .pick:focus-within { outline: 2px solid var(--accent-soft); outline-offset: 4px; border-radius: 10px; }
+
+/* ---------- ficha de piloto ---------- */
+.dhero { position: relative; overflow: hidden; margin: -16px -16px 0; padding: 16px 20px 70px; min-height: 330px; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(165deg, var(--team) 0%, color-mix(in srgb, var(--team) 55%, #0B0B0C) 45%, color-mix(in srgb, var(--team) 22%, #0B0B0C) 100%); }
+.dhero .ghost { right: -6px; top: 50px; font-size: 300px; -webkit-text-stroke: 2.5px rgba(255, 255, 255, .38); }
+.dhero .stripe { top: 66%; height: 46px; }
+.dhero-top { position: relative; display: flex; justify-content: space-between; align-items: center; }
+.round-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .25); color: var(--text); }
+.round-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pill-btn { padding: 11px 18px; border-radius: 999px; background: rgba(0, 0, 0, .28); color: var(--text); font-weight: 800; font-stretch: 108%; font-size: 15px; text-decoration: none; }
+.dhero-name { position: relative; container-type: inline-size; }
+.dhero-name .fn { font-size: 19px; color: rgba(245, 245, 247, .9); font-stretch: 108%; }
+.dhero-name .ln { margin: 0; text-transform: uppercase; font-weight: 900; font-stretch: 125%; line-height: .95; letter-spacing: -0.01em; white-space: nowrap;
+  font-size: min(64px, calc(100cqw / (var(--len, 8) * 0.95))); overflow: hidden; text-overflow: ellipsis; }
+.chips { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.chips span { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 10px; background: rgba(0, 0, 0, .3); font-size: 14px; font-weight: 800; font-stretch: 108%; }
+.chips i { width: 8px; height: 8px; border-radius: 50%; background: var(--team); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.panel.lift { position: relative; margin-top: -52px; }
+.tiles6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.tiles6 div { background: var(--tile); border-radius: var(--radius-tile); padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
+.tiles6 span { font-size: 12px; color: var(--muted); }
+.tiles6 b { font-size: clamp(24px, 7vw, 32px); font-weight: 900; font-stretch: 118%; line-height: 1; font-variant-numeric: tabular-nums; }
+.need { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 8px 0 14px; }
+.need em { font-style: normal; font-weight: 800; color: var(--accent-soft); }
+.vbars { display: grid; gap: 8px; margin-bottom: 14px; }
+.vbars div { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 12px; }
+.vbars b { font-weight: 800; font-stretch: 112%; font-size: 14px; }
+.vbars .n { min-width: 3ch; text-align: right; }
+.vb { height: 8px; border-radius: 99px; background: var(--tile); overflow: hidden; }
+.vb i { display: block; height: 100%; border-radius: 99px; }
+.rowlink { text-decoration: none; display: block; }
+@media (min-width: 761px) { .dhero { margin: 0; border-radius: var(--radius-card); min-height: 360px; } .dhero ~ .panel, .dhero { max-width: 760px; } }
 
 .pts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 8px; }
 .pts2 b { display: block; font-size: clamp(30px, 8vw, 40px); font-weight: 900; font-stretch: 118%; line-height: 1; font-variant-numeric: tabular-nums; }
