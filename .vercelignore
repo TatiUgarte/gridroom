@@ -1,0 +1,7 @@
+tests
+dev
+docs
+.data
+node_modules
+types
+jsconfig.json

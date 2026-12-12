@@ -1,0 +1,70 @@
+// Helpers de interfaz: formatos de fecha, avatares, estados vacíos y errores.
+import { TIMEZONE, SESSION_LABEL } from '../lib/config.js';
+import { esc, initials, teamInfo } from '../lib/util.js';
+import { PHOTOS } from '../lib/photos.js';
+import { TRACKS } from '../lib/circuits.js';
+
+export { esc };
+const F = (/** @type {Intl.DateTimeFormatOptions} */ o) => new Intl.DateTimeFormat('es-UY', { timeZone: TIMEZONE, ...o });
+const fDay = F({ weekday: 'short', day: 'numeric', month: 'short' });
+const fTime = F({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const fDate = F({ day: 'numeric', month: 'short' });
+const fFull = F({ weekday: 'long', day: 'numeric', month: 'long' });
+
+/** @param {string|number|null} t */
+export const day = (t) => (t == null ? 'A confirmar' : fDay.format(new Date(t)));
+/** @param {string|number|null} t */
+export const time = (t) => (t == null ? 'A confirmar' : fTime.format(new Date(t)));
+/** @param {string|number|null} t */
+export const date = (t) => (t == null ? 'A confirmar' : fDate.format(new Date(t)));
+/** @param {string|number|null} t */
+export const full = (t) => (t == null ? 'A confirmar' : fFull.format(new Date(t)));
+/** @param {string|number|null} t */
+export const dayTime = (t) => (t == null ? 'A confirmar' : `${fDay.format(new Date(t))} · ${fTime.format(new Date(t))}`);
+/** @param {import('../lib/types.js').SessionType} k */
+export const sessionLabel = (k) => SESSION_LABEL[k];
+
+/** ¿Color claro? (texto oscuro encima, como McLaren, Mercedes o Alpine) @param {string} hex */
+function light(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150;
+}
+
+/** Placa de piloto: color del equipo con sus iniciales (o foto con licencia libre si existe). @param {{key:string, name:string, team?:string}} d @param {string} [cls] */
+export function avatar(d, cls = '') {
+  const c = teamInfo(d.team ?? '').color;
+  const ph = PHOTOS[d.key];
+  return `<span class="badge ${light(c) ? 'dark-text' : ''} ${cls}" style="--team:${esc(c)}" aria-hidden="true">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(d.name))}</span>`;
+}
+
+/** Silueta del circuito de una fecha. @param {number} round @param {string} [cls] */
+export function track(round, cls = '') {
+  const p = TRACKS[round];
+  return p ? `<svg class="track ${cls}" viewBox="0 0 200 120" aria-hidden="true"><path d="${p}"/></svg>` : '';
+}
+
+/** @param {{key:string, name:string, team?:string, code?:string}} d @param {boolean} [showTeam] */
+export function driverCell(d, showTeam = true) {
+  return `<span class="drv">${avatar(d)}<span><span class="nm">${esc(d.name)}</span>${showTeam ? `<br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span>` : ''}</span></span>`;
+}
+
+/** @param {string} key */
+export const teamCell = (key) => `<span class="tc" style="--tc:${esc(teamInfo(key).color)}"></span>${esc(teamInfo(key).name)}`;
+
+/** @param {string} title @param {string} [text] @param {string} [action] */
+export const empty = (title, text = '', action = '') => `<div class="empty"><b>${esc(title)}</b>${esc(text)}${action ? `<div style="margin-top:14px">${action}</div>` : ''}</div>`;
+/** @param {string} text */
+export const errorBox = (text) => `<div class="err-box" role="alert">${esc(text)}</div>`;
+export const skeleton = (h = 260) => `<div class="sk" style="height:${h}px"></div>`;
+
+/** @param {string} text */
+export function toast(text) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = text;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2600);
+}
+
+/** Pestañas accesibles. @param {string} id @param {[string,string][]} items @param {string} active */
+export const tabs = (id, items, active) =>
+  `<div class="tabs" role="tablist" id="${id}">${items.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === active}">${esc(l)}</button>`).join('')}</div>`;
