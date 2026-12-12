@@ -5,6 +5,7 @@ import { currentOrder } from '../../lib/model.js';
 import { teamInfo } from '../../lib/util.js';
 import { esc, dayTime, avatar, toast, empty, track } from '../ui.js';
 import { sortable } from '../sortable.js';
+import { egg } from '../eggs.js';
 import { loginForm } from './account.js';
 
 /** @param {HTMLElement} main */
@@ -63,7 +64,7 @@ export function predictions(main) {
   const dp = pointsOf('drivers'), tp = pointsOf('teams');
   const withPts = (/** @type {(k:string)=>string} */ f, /** @type {Record<string, {actual:number|null, points:number}>} */ p) => (/** @type {string} */ k) =>
     `${f(k)}${p[k] ? `<span class="small ${p[k].points === 5 ? 'hit' : 'muted'}" style="float:right">hoy ${p[k].actual ?? '–'}.º · ${p[k].points}</span>` : ''}`;
-  const sd = sortable(/** @type {HTMLOListElement} */ (document.getElementById('sd')), dOrder, locked ? withPts(dRender, dp) : dRender, { locked, onChange: (l) => { dOrder = l; dirty(); } });
+  const sd = sortable(/** @type {HTMLOListElement} */ (document.getElementById('sd')), dOrder, locked ? withPts(dRender, dp) : dRender, { locked, onChange: (l) => { if (l[0] === 'alonso' && dOrder[0] !== 'alonso') egg('Fe ciega 🙏'); dOrder = l; dirty(); } });
   const sT = sortable(/** @type {HTMLOListElement} */ (document.getElementById('st')), tOrder, locked ? withPts(tRender, tp) : tRender, { locked, onChange: (l) => { tOrder = l; dirty(); } });
   if (locked) return;
   const msg = /** @type {HTMLElement} */ (document.getElementById('pmsg'));

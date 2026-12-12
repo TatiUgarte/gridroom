@@ -2,12 +2,15 @@ import { S, now, api } from '../store.js';
 import { currentEvent, sessionStatus, raceStart, gpDeadlines, isClosed } from '../../lib/calendar.js';
 import { esc, day, time, date, dayTime, sessionLabel, driverCell, empty, tabs, toast, track } from '../ui.js';
 
+/** ¿Cae de madrugada en Uruguay (0 a 6 h)? @param {string|null} t */
+const early = (t) => t != null && Number(time(t).slice(0, 2)) < 6;
+
 /** @param {import('../../lib/types.js').CalendarEvent} ev @param {number} t */
 export function sessionsList(ev, t) {
   return `<ul class="sess">${ev.sessions.map((s) => {
     const st = sessionStatus(s, t);
     const badge = st === 'live' ? '<span class="pill live">En curso</span>' : st === 'done' ? '<span class="pill">Terminada</span>' : st === 'tbc' ? '<span class="pill">A confirmar</span>' : '';
-    return `<li class="${st}${s.type === 'race' ? ' race' : ''}"><span class="d">${day(s.start)}</span><span class="nm">${sessionLabel(s.type)} ${badge}</span><span class="h">${time(s.start)}</span></li>`;
+    return `<li class="${st}${s.type === 'race' ? ' race' : ''}"><span class="d">${day(s.start)}</span><span class="nm">${sessionLabel(s.type)} ${badge}</span><span class="h">${time(s.start)}${early(s.start) ? '<span class="cafe" title="Madrugada en Uruguay"> ☕</span>' : ''}</span></li>`;
   }).join('')}</ul>`;
 }
 

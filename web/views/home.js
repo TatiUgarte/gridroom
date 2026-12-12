@@ -56,7 +56,7 @@ export function home(main) {
     const ms = Math.max(0, Date.parse(ns.session.start) - now());
     const live = sessionStatus(ns.session, now()) === 'live';
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, mi = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-    cd.innerHTML = live ? '<div><b>Ahora</b><small>en curso</small></div>' : [[d, 'días'], [h, 'horas'], [mi, 'min'], [s, 'seg']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
+    cd.innerHTML = live ? (ns.session.type === 'race' ? '<div class="go"><b>It\'s lights out!</b><small>la carrera está en curso</small></div>' : '<div><b>Ahora</b><small>en curso</small></div>') : [[d, 'días'], [h, 'horas'], [mi, 'min'], [s, 'seg']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
     cdl.textContent = `${live ? 'En curso' : 'Hasta'}: ${sessionLabel(ns.session.type)} · ${dayTime(ns.session.start)} h`;
   };
   tick();

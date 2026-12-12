@@ -1,6 +1,7 @@
 // GRIDROOM — arranque y router por hash.
 import { S, loadSeason, loadMe } from './store.js';
-import { errorBox, esc, toast } from './ui.js';
+import { errorBox, esc } from './ui.js';
+import { installEggs } from './eggs.js';
 import { home } from './views/home.js';
 import { calendar, gp } from './views/calendar.js';
 import { standings, calculator } from './views/standings.js';
@@ -59,12 +60,7 @@ function paintWho() {
   w.innerHTML = S.me ? `<span class="av" style="width:28px;height:28px;font-size:11px">${esc(S.me.username.slice(0, 2).toUpperCase())}</span><b>${esc(S.me.username)}</b>` : 'Entrar';
 }
 
-// Easter egg: cualquier toque en algo de Alonso, o elegirlo en una lista (Duelo, calculadora, pronósticos).
-let lastNano = 0;
-const nano = () => { if (Date.now() - lastNano < 3000) return; lastNano = Date.now(); toast('¿Se viene la 33? 🏆'); };
-// pointerdown y no click: en el iPhone, tocar una lista desplegable no dispara click.
-document.addEventListener('pointerdown', (e) => { if (/** @type {HTMLElement} */ (e.target).closest?.('[data-drv="alonso"]')) nano(); });
-document.addEventListener('change', (e) => { const t = e.target; if (t instanceof HTMLSelectElement && t.value === 'alonso') nano(); });
+installEggs();
 
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 document.addEventListener('gr:auth', async () => { await loadMe(); paintWho(); render(); });

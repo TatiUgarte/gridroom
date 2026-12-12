@@ -296,3 +296,15 @@ details.cmp summary::-webkit-details-marker { display: none; }
 .split i { flex-basis: 0; min-width: 3px; border-radius: 99px; }
 .split.none i { background: var(--tile) !important; }
 @media (min-width: 861px) { #duel { max-width: 760px; } }
+
+/* ---------- easter eggs ---------- */
+.flake { margin-left: 6px; font-size: .7em; display: inline-block; animation: flake 3s ease forwards; }
+@keyframes flake { 0% { opacity: 0; transform: translateY(-4px) rotate(0); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(2px) rotate(90deg); } }
+.lights { position: fixed; left: 50%; width: max-content; max-width: calc(100vw - 24px); top: 72px; transform: translateX(-50%); z-index: 60; background: rgba(11, 11, 12, .92); border: 1px solid var(--line2); border-radius: 20px; padding: 14px 18px; display: grid; justify-items: center; gap: 8px; box-shadow: 0 14px 40px rgba(0, 0, 0, .6); transition: opacity .4s; }
+.lights.bye { opacity: 0; }
+.lights .row5 { display: flex; gap: 10px; }
+.lights i { width: 22px; height: 22px; border-radius: 50%; background: #2A0B0F; border: 2px solid #3A1015; transition: background .08s, box-shadow .08s; }
+.lights i.on { background: #FF1E2D; border-color: #FF5A64; box-shadow: 0 0 14px rgba(255, 30, 45, .8); }
+.lights b { font-weight: 900; font-stretch: 118%; font-size: 15px; min-height: 1.2em; white-space: nowrap; }
+.cd .go { grid-column: 1 / -1; }
+.cafe { font-weight: 400; }
