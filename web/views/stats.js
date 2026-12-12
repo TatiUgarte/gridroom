@@ -2,7 +2,7 @@
 import { S } from '../store.js';
 import { teamInfo } from '../../lib/util.js';
 import { pointsSeries, driverStats, headToHead, niceScale } from '../../lib/stats.js';
-import { esc, carNumber, champTabs, light } from '../ui.js';
+import { esc, carNumber, champTabs, light, fitText } from '../ui.js';
 
 /** Otro tono del mismo color, para distinguir a dos compañeros. @param {string} hex */
 function shade(hex) {
@@ -25,6 +25,8 @@ export function stats(main, params) {
   main.innerHTML = `${champTabs('duelo')}<h1 class="sr">Duelo de pilotos</h1><div id="duel"></div>`;
   const box = /** @type {HTMLElement} */ (document.getElementById('duel'));
 
+  /** @type {(() => void)|undefined} */
+  let unfit;
   const draw = () => {
     const A = /** @type {(typeof list)[number]} */ (list.find((d) => d.key === a));
     const B = /** @type {(typeof list)[number]} */ (list.find((d) => d.key === b));
@@ -84,6 +86,8 @@ export function stats(main, params) {
         ].map(([label, x, y, dir, fmt]) => statRow(/** @type {string} */ (label), /** @type {number|null} */ (x), /** @type {number|null} */ (y), ca, cb, dir === 'low', /** @type {any} */ (fmt))).join('')}
       </section>`;
 
+    unfit?.();
+    unfit = fitText([...box.querySelectorAll('.pick .ln')].map((e) => /** @type {HTMLElement} */ (e)), 26, true);
     box.querySelectorAll('select').forEach((sel) => sel.addEventListener('change', () => {
       if (sel.dataset.side === 'l') a = sel.value; else b = sel.value;
       history.replaceState(null, '', `#/estadisticas/${a}/${b}`);
@@ -91,6 +95,7 @@ export function stats(main, params) {
     }));
   };
   draw();
+  return () => unfit?.();
 }
 
 /**

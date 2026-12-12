@@ -3,7 +3,7 @@ import { S } from '../store.js';
 import { teamInfo } from '../../lib/util.js';
 import { calculate } from '../../lib/championship.js';
 import { driverStats } from '../../lib/stats.js';
-import { esc, carNumber, empty } from '../ui.js';
+import { esc, carNumber, empty, fitText } from '../ui.js';
 import { chart } from './stats.js';
 
 /** @param {HTMLElement} main @param {string[]} params */
@@ -54,6 +54,7 @@ export function driver(main, params) {
       <h3 id="h-evo1">Evolución de puntos</h3>
       ${chart(m, [[D.key, c]], Math.min(900, Math.max(300, main.clientWidth - 38)))}
     </section>`;
+  return fitText([/** @type {HTMLElement} */ (main.querySelector('.dhero-name .ln'))], 64);
 }
 
 /** Frase corta + barras contra el rival que importa. @param {NonNullable<typeof S.model>} m @param {string} key */

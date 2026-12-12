@@ -77,3 +77,25 @@ export function toast(text) {
 /** Pestañas accesibles. @param {string} id @param {[string,string][]} items @param {string} active */
 export const tabs = (id, items, active) =>
   `<div class="tabs" role="tablist" id="${id}">${items.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === active}">${esc(l)}</button>`).join('')}</div>`;
+
+/**
+ * Achica el texto hasta que entre en su caja, midiendo lo que realmente se dibuja (sirve con cualquier letra).
+ * Con group=true todos quedan del mismo tamaño (el del que más tuvo que achicarse).
+ * @param {HTMLElement[]} els @param {number} max Tamaño máximo en px @param {boolean} [group]
+ */
+export function fitText(els, max, group = false) {
+  const run = () => {
+    const sizes = els.map((el) => {
+      el.style.fontSize = `${max}px`;
+      const w = el.clientWidth, sw = el.scrollWidth;
+      return sw > w ? Math.floor(max * (w / sw) * 0.97) : max;
+    });
+    const min = Math.min(...sizes);
+    els.forEach((el, i) => { el.style.fontSize = `${group ? min : sizes[i]}px`; });
+  };
+  run();
+  // Cuando termina de cargar la tipografía cambia el ancho: se vuelve a medir.
+  document.fonts?.ready.then(run);
+  addEventListener('resize', run);
+  return () => removeEventListener('resize', run);
+}
