@@ -89,6 +89,7 @@ export function calculator(main, params = []) {
       <td class="n hide-sm">${r.isLeader ? x.rivalMax : Math.max(0, x.rivalCap)}</td>
       <td class="hide-sm" style="width:24%"><div class="bar"><u style="width:${(x.rivalMax / maxBar) * 100}%"></u><i style="width:${(x.pts / maxBar) * 100}%;background:${esc(color(x.key))}"></i></div></td></tr>`).join('');
 
+    /** @type {HTMLElement} */ (document.getElementById('cout')).dataset.drv = isD ? key : '';
     /** @type {HTMLElement} */ (document.getElementById('cout')).innerHTML = `
       <div class="kpis">
         <div><b>${r.me.pts}</b><span>puntos · ${r.me.pos}.º</span></div>
