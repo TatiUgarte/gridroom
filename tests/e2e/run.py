@@ -88,8 +88,8 @@ def main():
 
             # 3. Crear liga
             a.goto(B + "/#/ligas")
-            a.fill("#l-name", "Piso 13"); a.click("#lnew button")
-            expect(a.locator("h1")).to_contain_text("Piso 13")
+            a.fill("#l-name", "Liga de prueba"); a.click("#lnew button")
+            expect(a.locator("h1")).to_contain_text("Liga de prueba")
             a.click("[data-tab=members]")
             code = a.locator("#code").inner_text().strip()
             assert len(code) == 8, code
@@ -101,7 +101,7 @@ def main():
             expect(b.locator("h1")).to_contain_text("Hola, lu")
             b.goto(B + "/#/ligas")
             b.fill("#l-code", code.lower()); b.click("#ljoin button")
-            expect(b.locator("h1")).to_contain_text("Piso 13")
+            expect(b.locator("h1")).to_contain_text("Liga de prueba")
             ok.append("unirse con código")
 
             # 5. Pronóstico de GP (Bahréin)

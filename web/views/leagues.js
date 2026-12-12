@@ -15,7 +15,7 @@ export function leagues(main) {
         <div style="display:grid;gap:10px">${ls.length ? ls.map((l) => `<a class="lg" href="#/liga/${esc(l.id)}"><span class="ic">${esc(l.name.slice(0, 1).toUpperCase())}</span><span class="sp"><b>${esc(l.name)}</b><br><span class="small muted">${l.members} ${l.members === 1 ? 'integrante' : 'integrantes'}${l.admin ? ' · administrás' : ''}</span></span><span class="muted">›</span></a>`).join('') : empty('Todavía no estás en ninguna liga', ' Creá una y pasales el código a tus amigos, o unite con un código.')}</div>
       </section>
       <div style="display:grid;gap:20px;align-content:start">
-        <form class="panel" id="lnew"><h3>Crear liga</h3><label class="f" for="l-name">Nombre</label><input class="f" id="l-name" maxlength="40" placeholder="Ej.: Piso 13" required><button class="btn" style="margin-top:14px">Crear</button><p class="msg" role="status"></p></form>
+        <form class="panel" id="lnew"><h3>Crear liga</h3><label class="f" for="l-name">Nombre</label><input class="f" id="l-name" maxlength="40" placeholder="Ej.: Amigos de la F1" required><button class="btn" style="margin-top:14px">Crear</button><p class="msg" role="status"></p></form>
         <form class="panel" id="ljoin"><h3>Unirme con código</h3><label class="f" for="l-code">Código de invitación</label><input class="f" id="l-code" maxlength="8" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" required><button class="btn ghost" style="margin-top:14px">Unirme</button><p class="msg" role="status"></p></form>
       </div>
     </div>`;

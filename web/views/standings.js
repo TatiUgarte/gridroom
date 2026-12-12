@@ -48,7 +48,8 @@ export function standings(main) {
 export function calculator(main, params = []) {
   const m = /** @type {NonNullable<typeof S.model>} */ (S.model);
   let kind = /** @type {'driver'|'team'} */ ('driver');
-  let key = m.drivers.find((d) => d.key === params[0])?.key ?? m.drivers.find((d) => d.key === 'colapinto')?.key ?? m.drivers[0].key;
+  // Sin piloto en la dirección arranca por el primero de la tabla.
+  let key = m.drivers.find((d) => d.key === params[0])?.key ?? m.drivers[0].key;
   const roundName = (/** @type {number|null} */ r) => r == null ? '' : esc(m.calendar.find((e) => e.round === r)?.short ?? `fecha ${r}`);
 
   const draw = () => {
@@ -115,7 +116,6 @@ export function calculator(main, params = []) {
     kind = /** @type {any} */ (b.dataset.tab);
     document.querySelectorAll('#ctabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     key = (kind === 'driver' ? m.drivers : m.teams)[0].key;
-    if (kind === 'driver') key = m.drivers.find((d) => d.key === 'colapinto')?.key ?? key;
     draw();
   });
   /** @type {HTMLElement} */ (document.getElementById('csel')).addEventListener('change', (e) => { key = /** @type {HTMLSelectElement} */ (e.target).value; draw(); });
