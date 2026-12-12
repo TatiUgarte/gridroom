@@ -2,7 +2,15 @@
 import { S } from '../store.js';
 import { teamInfo } from '../../lib/util.js';
 import { pointsSeries, driverStats, headToHead, niceScale } from '../../lib/stats.js';
-import { esc, carNumber, champTabs } from '../ui.js';
+import { esc, carNumber, champTabs, light } from '../ui.js';
+
+/** Otro tono del mismo color, para distinguir a dos compañeros. @param {string} hex */
+function shade(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  const to = light(hex) ? 0 : 255, k = light(hex) ? 0.45 : 0.42;
+  const ch = (/** @type {number} */ v) => Math.round(v + (to - v) * k).toString(16).padStart(2, '0');
+  return `#${ch((n >> 16) & 255)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
+}
 
 /** @param {HTMLElement} main @param {string[]} params */
 export function stats(main, params) {
@@ -10,7 +18,9 @@ export function stats(main, params) {
   const list = m.drivers;
   const has = (/** @type {string|undefined} */ k) => Boolean(k && list.some((d) => d.key === k));
   let a = has(params[0]) ? params[0] : list[0].key;
-  let b = has(params[1]) && params[1] !== a ? params[1] : (list.find((d) => d.key !== a)?.key ?? a);
+  // Por defecto, el mejor rival de otro equipo (un duelo entre compañeros es el menos interesante).
+  const teamOfA = list.find((d) => d.key === a)?.team;
+  let b = has(params[1]) && params[1] !== a ? params[1] : (list.find((d) => d.key !== a && d.team !== teamOfA)?.key ?? list.find((d) => d.key !== a)?.key ?? a);
 
   main.innerHTML = `${champTabs('duelo')}<h1 class="sr">Duelo de pilotos</h1><div id="duel"></div>`;
   const box = /** @type {HTMLElement} */ (document.getElementById('duel'));
@@ -20,7 +30,9 @@ export function stats(main, params) {
     const B = /** @type {(typeof list)[number]} */ (list.find((d) => d.key === b));
     const ca = teamInfo(A.team).color;
     // Compañeros de equipo: el segundo va en blanco para poder distinguirlos.
-    const cb = teamInfo(B.team).color.toLowerCase() === ca.toLowerCase() ? '#F5F5F7' : teamInfo(B.team).color;
+    // Compañeros de equipo: el segundo va en otro tono del mismo color (más oscuro si es claro, más claro si es oscuro).
+    const cb = teamInfo(B.team).color.toLowerCase() === ca.toLowerCase() ? shade(ca) : teamInfo(B.team).color;
+    const len = Math.max(...[A, B].map((D) => (D.name.split(' ').slice(1).join(' ') || D.name).length));
     const sa = driverStats(m, a), sb = driverStats(m, b), h2h = headToHead(m, a, b);
 
     const opts = (/** @type {string} */ sel, /** @type {string} */ other) => list.map((d) =>
@@ -31,12 +43,12 @@ export function stats(main, params) {
       const n = carNumber(D);
       const meta = [esc(teamInfo(D.team).name), n == null ? '' : String(n)];
       return `<label class="pick ${s}" style="--c:${esc(c)}">
-        <span class="fn">${esc(first)}</span><span class="ln" style="--len:${last.length}">${esc(last)}</span>
+        <span class="fn">${esc(first)}</span><span class="ln" style="--len:${len}">${esc(last)}</span>
         <span class="meta">${(s === 'r' ? meta.reverse() : meta).filter(Boolean).join(' <i>|</i> ')}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span>
         <select aria-label="Cambiar piloto ${s === 'l' ? 'de la izquierda' : 'de la derecha'}" data-side="${s}">${opts(D.key, other)}</select>
       </label>`;
     };
-    const ghost = (/** @type {typeof A} */ D, /** @type {'l'|'r'} */ s) => `<span class="half ${s}" aria-hidden="true"><span class="bignum">${esc(carNumber(D) ?? D.code)}</span></span>`;
+    const ghost = (/** @type {typeof A} */ D, /** @type {'l'|'r'} */ s) => `<span class="half ${s}" aria-hidden="true"><span class="bignum" style="--n:${String(carNumber(D) ?? D.code).length}">${esc(carNumber(D) ?? D.code)}</span></span>`;
 
     box.innerHTML = `
       <section class="duel" style="--a:${esc(ca)};--b:${esc(cb)}" aria-label="Elegí los dos pilotos">
