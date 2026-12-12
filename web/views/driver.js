@@ -21,7 +21,7 @@ export function driver(main, params) {
 
   main.innerHTML = `
     <section class="dhero" style="--team:${esc(c)}">
-      <span class="ghost" aria-hidden="true">${esc(n ?? D.code)}</span><span class="stripe" aria-hidden="true"></span>
+      <span class="bignum" aria-hidden="true">${esc(n ?? D.code)}</span><span class="stripe" aria-hidden="true"></span>
       <div class="dhero-top">
         <a class="round-btn" href="#/campeonato" aria-label="Volver al campeonato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
         <a class="pill-btn" href="#/estadisticas/${esc(D.key)}/${esc(rival.key)}">Comparar</a>

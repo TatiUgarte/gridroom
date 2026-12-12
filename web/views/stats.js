@@ -36,7 +36,7 @@ export function stats(main, params) {
         <select aria-label="Cambiar piloto ${s === 'l' ? 'de la izquierda' : 'de la derecha'}" data-side="${s}">${opts(D.key, other)}</select>
       </label>`;
     };
-    const ghost = (/** @type {typeof A} */ D, /** @type {'l'|'r'} */ s) => `<span class="half ${s}" aria-hidden="true"><span class="ghost">${esc(carNumber(D) ?? D.code)}</span></span>`;
+    const ghost = (/** @type {typeof A} */ D, /** @type {'l'|'r'} */ s) => `<span class="half ${s}" aria-hidden="true"><span class="bignum">${esc(carNumber(D) ?? D.code)}</span></span>`;
 
     box.innerHTML = `
       <section class="duel" style="--a:${esc(ca)};--b:${esc(cb)}" aria-label="Elegí los dos pilotos">

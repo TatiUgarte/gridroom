@@ -219,12 +219,12 @@ details.cmp summary::-webkit-details-marker { display: none; }
   background: linear-gradient(180deg, transparent 40%, var(--card) 78%), linear-gradient(90deg, color-mix(in srgb, var(--a) 70%, #0B0B0C) 0%, color-mix(in srgb, var(--a) 30%, #121214) 40%, color-mix(in srgb, var(--b) 30%, #121214) 60%, color-mix(in srgb, var(--b) 70%, #0B0B0C) 100%); }
 .duel-hero { position: relative; height: 170px; overflow: hidden; }
 /* Número de auto gigante, calado y en itálica, como en la ficha. */
-.ghost { position: absolute; top: -18px; font-weight: 900; font-stretch: 125%; font-size: 190px; line-height: 1; letter-spacing: -0.04em; color: transparent;
+.bignum { position: absolute; top: -18px; font-weight: 900; font-stretch: 125%; font-size: 190px; line-height: 1; letter-spacing: -0.04em; color: transparent;
   -webkit-text-stroke: 2px rgba(255, 255, 255, .42); transform: skewX(-12deg); pointer-events: none; font-variant-numeric: tabular-nums; }
 .duel .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
 .duel .half.l { left: 0; } .duel .half.r { right: 0; }
-.duel .ghost { font-size: 150px; top: 4px; }
-.duel .half.l .ghost { left: 10px; } .duel .half.r .ghost { right: 14px; }
+.duel .bignum { font-size: 150px; top: 4px; }
+.duel .half.l .bignum { left: 10px; } .duel .half.r .bignum { right: 14px; }
 .stripe { position: absolute; left: -10%; right: -10%; top: 58%; height: 34px; transform: rotate(-9deg); pointer-events: none;
   background: linear-gradient(180deg, rgba(0, 0, 0, .22) 0 70%, transparent 70% 78%, rgba(255, 255, 255, .16) 78% 86%, transparent 86%); }
 .chip-btn { position: absolute; top: 14px; padding: 7px 13px; border-radius: 999px; background: rgba(0, 0, 0, .3); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -246,7 +246,7 @@ details.cmp summary::-webkit-details-marker { display: none; }
 /* ---------- ficha de piloto ---------- */
 .dhero { position: relative; overflow: hidden; margin: -16px -16px 0; padding: 16px 20px 70px; min-height: 330px; display: flex; flex-direction: column; justify-content: space-between;
   background: linear-gradient(165deg, var(--team) 0%, color-mix(in srgb, var(--team) 55%, #0B0B0C) 45%, color-mix(in srgb, var(--team) 22%, #0B0B0C) 100%); }
-.dhero .ghost { right: -6px; top: 50px; font-size: 300px; -webkit-text-stroke: 2.5px rgba(255, 255, 255, .38); }
+.dhero .bignum { right: -6px; top: 50px; font-size: 300px; -webkit-text-stroke: 2.5px rgba(255, 255, 255, .38); }
 .dhero .stripe { top: 66%; height: 46px; }
 .dhero-top { position: relative; display: flex; justify-content: space-between; align-items: center; }
 .round-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .25); color: var(--text); }
