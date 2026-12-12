@@ -39,7 +39,7 @@ export function avatar(d, cls = '') {
   const c = teamInfo(d.team ?? '').color;
   const ph = PHOTOS[d.key];
   const n = carNumber(d);
-  return `<span class="badge ${light(c) ? 'dark-text' : ''} ${cls}" style="--team:${esc(c)}" aria-hidden="true">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(n ?? initials(d.name))}</span>`;
+  return `<span class="badge ${light(c) ? 'dark-text' : ''} ${cls}" style="--team:${esc(c)}" data-drv="${esc(d.key)}" aria-hidden="true">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(n ?? initials(d.name))}</span>`;
 }
 
 /** Pestañas de la sección Campeonato (tabla, duelo y calculadora). @param {'tabla'|'duelo'|'calc'} on */
@@ -54,7 +54,7 @@ export function track(round, cls = '') {
 
 /** @param {{key:string, name:string, team?:string, code?:string, number?:number|null}} d @param {boolean} [showTeam] */
 export function driverCell(d, showTeam = true) {
-  return `<span class="drv">${avatar(d)}<span><span class="nm">${esc(d.name)}</span>${showTeam ? `<br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span>` : ''}</span></span>`;
+  return `<span class="drv" data-drv="${esc(d.key)}">${avatar(d)}<span><span class="nm">${esc(d.name)}</span>${showTeam ? `<br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span>` : ''}</span></span>`;
 }
 
 /** @param {string} key */

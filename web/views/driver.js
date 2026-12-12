@@ -20,7 +20,7 @@ export function driver(main, params) {
   const rival = m.drivers.find((d) => d.key !== D.key) ?? D;
 
   main.innerHTML = `
-    <section class="dhero" style="--team:${esc(c)}">
+    <section class="dhero" style="--team:${esc(c)}" data-drv="${esc(D.key)}">
       <span class="bignum" aria-hidden="true">${esc(n ?? D.code)}</span><span class="stripe" aria-hidden="true"></span>
       <div class="dhero-top">
         <a class="round-btn" href="#/campeonato" aria-label="Volver al campeonato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>

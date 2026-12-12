@@ -44,13 +44,13 @@ export function stats(main, params) {
       const last = rest.join(' ') || first;
       const n = carNumber(D);
       const meta = [esc(teamInfo(D.team).name), n == null ? '' : String(n)];
-      return `<label class="pick ${s}" style="--c:${esc(c)}">
+      return `<label class="pick ${s}" style="--c:${esc(c)}" data-drv="${esc(D.key)}">
         <span class="fn">${esc(first)}</span><span class="ln" style="--len:${len}">${esc(last)}</span>
         <span class="meta">${(s === 'r' ? meta.reverse() : meta).filter(Boolean).join(' <i>|</i> ')}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span>
         <select aria-label="Cambiar piloto ${s === 'l' ? 'de la izquierda' : 'de la derecha'}" data-side="${s}">${opts(D.key, other)}</select>
       </label>`;
     };
-    const ghost = (/** @type {typeof A} */ D, /** @type {'l'|'r'} */ s) => `<span class="half ${s}" aria-hidden="true"><span class="bignum" style="--n:${String(carNumber(D) ?? D.code).length}">${esc(carNumber(D) ?? D.code)}</span></span>`;
+    const ghost = (/** @type {typeof A} */ D, /** @type {'l'|'r'} */ s) => `<span class="half ${s}" aria-hidden="true" data-drv="${esc(D.key)}"><span class="bignum" style="--n:${String(carNumber(D) ?? D.code).length}">${esc(carNumber(D) ?? D.code)}</span></span>`;
 
     box.innerHTML = `
       <section class="duel" style="--a:${esc(ca)};--b:${esc(cb)}" aria-label="Elegí los dos pilotos">

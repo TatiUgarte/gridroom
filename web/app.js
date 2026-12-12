@@ -1,6 +1,6 @@
 // GRIDROOM — arranque y router por hash.
 import { S, loadSeason, loadMe } from './store.js';
-import { errorBox, esc } from './ui.js';
+import { errorBox, esc, toast } from './ui.js';
 import { home } from './views/home.js';
 import { calendar, gp } from './views/calendar.js';
 import { standings, calculator } from './views/standings.js';
@@ -58,6 +58,15 @@ function paintWho() {
   const w = /** @type {HTMLElement} */ (document.getElementById('who'));
   w.innerHTML = S.me ? `<span class="av" style="width:28px;height:28px;font-size:11px">${esc(S.me.username.slice(0, 2).toUpperCase())}</span><b>${esc(S.me.username)}</b>` : 'Entrar';
 }
+
+// Easter egg: cualquier toque en algo de Alonso.
+let lastNano = 0;
+document.addEventListener('click', (e) => {
+  const el = /** @type {HTMLElement} */ (e.target);
+  if (!el.closest?.('[data-drv="alonso"]') || Date.now() - lastNano < 3000) return;
+  lastNano = Date.now();
+  toast('¿Se viene la 33? 🏆');
+});
 
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 document.addEventListener('gr:auth', async () => { await loadMe(); paintWho(); render(); });
