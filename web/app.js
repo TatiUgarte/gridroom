@@ -4,6 +4,7 @@ import { errorBox, esc } from './ui.js';
 import { home } from './views/home.js';
 import { calendar, gp } from './views/calendar.js';
 import { standings, calculator } from './views/standings.js';
+import { stats } from './views/stats.js';
 import { predictions } from './views/predict.js';
 import { leagues, league } from './views/leagues.js';
 import { account, rules } from './views/account.js';
@@ -17,6 +18,7 @@ const routes = [
   [/^\/gp\/(\d+)$/, gp, 'Gran Premio'],
   [/^\/campeonato$/, standings, 'Campeonato'],
   [/^\/calculadora$/, calculator, 'Calculadora'],
+  [/^\/estadisticas(?:\/([\w-]+)\/([\w-]+))?$/, stats, 'Estadísticas'],
   [/^\/pronosticos$/, predictions, 'Pronósticos'],
   [/^\/ligas$/, leagues, 'Ligas'],
   [/^\/liga\/([\w-]+)$/, league, 'Liga'],
@@ -36,7 +38,7 @@ async function render() {
   const section = '/' + (path.split('/')[1] ?? '');
   document.querySelectorAll('.nav a, .bottom a').forEach((a) => {
     const href = (a.getAttribute('href') ?? '').slice(1);
-    const on = href === '/' ? path === '/' : section.startsWith(href) || (href === '/ligas' && section === '/liga') || (href === '/calendario' && section === '/gp');
+    const on = href === '/' ? path === '/' : section.startsWith(href) || (href === '/ligas' && section === '/liga') || (href === '/calendario' && section === '/gp') || (href === '/campeonato' && section === '/estadisticas' && Boolean(a.closest('.bottom')));
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
   if (!hit) { main.innerHTML = errorBox('Esa página no existe.'); return; }

@@ -1,7 +1,7 @@
 import { S } from '../store.js';
 import { calculate, remainingMax } from '../../lib/championship.js';
 import { teamInfo } from '../../lib/util.js';
-import { esc, driverCell, teamCell, tabs } from '../ui.js';
+import { esc, driverCell, teamCell, tabs, champTabs } from '../ui.js';
 
 /** @param {{alive:boolean, clinched:boolean, pos:number}} c @param {boolean} started */
 const badge = (c, started) => !started ? '' : c.clinched ? '<span class="pill lime">Campeón</span>' : !c.alive ? '<span class="pill">Eliminado</span>' : '<span class="pill">Con chances</span>';
@@ -29,7 +29,8 @@ export function standings(main) {
     }).join('')}</tbody></table></div>`;
   };
   main.innerHTML = `
-    <div class="row" style="justify-content:space-between;align-items:flex-start"><h1>Campeonato</h1><a class="btn small" href="#/calculadora">Calculadora de título</a></div>
+    ${champTabs('tabla')}
+    <h1>Campeonato</h1>
     <p class="lead" id="sum"></p>
     ${tabs('ktabs', [['driver', 'Pilotos'], ['team', 'Constructores']], kind)}
     <div id="tbl"></div>
@@ -102,8 +103,8 @@ export function calculator(main) {
   };
 
   main.innerHTML = `
-    <div class="row small"><a class="muted" href="#/campeonato">← Campeonato</a></div>
-    <h1 style="margin-top:14px">Calculadora de campeonato</h1>
+    ${champTabs('calc')}
+    <h1>Calculadora de campeonato</h1>
     <p class="lead">Elegí un piloto o un equipo: te digo si todavía puede ser campeón, cuánto le tiene que descontar a cada rival y cuándo se podría definir. Contempla sprints y desempates.</p>
     ${tabs('ctabs', [['driver', 'Pilotos'], ['team', 'Constructores']], kind)}
     <label class="f" for="csel" style="margin-top:0">${'Elegí'}</label>

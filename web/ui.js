@@ -3,6 +3,7 @@ import { TIMEZONE, SESSION_LABEL } from '../lib/config.js';
 import { esc, initials, teamInfo } from '../lib/util.js';
 import { PHOTOS } from '../lib/photos.js';
 import { TRACKS } from '../lib/circuits.js';
+import { SEED_NUMBERS } from '../lib/model.js';
 
 export { esc };
 const F = (/** @type {Intl.DateTimeFormatOptions} */ o) => new Intl.DateTimeFormat('es-UY', { timeZone: TIMEZONE, ...o });
@@ -25,17 +26,25 @@ export const dayTime = (t) => (t == null ? 'A confirmar' : `${fDay.format(new Da
 export const sessionLabel = (k) => SESSION_LABEL[k];
 
 /** ¿Color claro? (texto oscuro encima, como McLaren, Mercedes o Alpine) @param {string} hex */
-function light(hex) {
+export function light(hex) {
   const n = parseInt(hex.replace('#', ''), 16);
   return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150;
 }
 
-/** Placa de piloto: color del equipo con sus iniciales (o foto con licencia libre si existe). @param {{key:string, name:string, team?:string}} d @param {string} [cls] */
+/** Número de auto del piloto (o null si no se conoce). @param {{key:string, number?:number|null}} d */
+export const carNumber = (d) => d.number ?? SEED_NUMBERS[d.key] ?? null;
+
+/** Placa de piloto: color del equipo con su número (o foto con licencia libre si existe). @param {{key:string, name:string, team?:string, number?:number|null}} d @param {string} [cls] */
 export function avatar(d, cls = '') {
   const c = teamInfo(d.team ?? '').color;
   const ph = PHOTOS[d.key];
-  return `<span class="badge ${light(c) ? 'dark-text' : ''} ${cls}" style="--team:${esc(c)}" aria-hidden="true">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(d.name))}</span>`;
+  const n = carNumber(d);
+  return `<span class="badge ${light(c) ? 'dark-text' : ''} ${cls}" style="--team:${esc(c)}" aria-hidden="true">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(n ?? initials(d.name))}</span>`;
 }
+
+/** Pestañas de la sección Campeonato (tabla, duelo y calculadora). @param {'tabla'|'duelo'|'calc'} on */
+export const champTabs = (on) => `<nav class="seg" aria-label="Campeonato">${[['tabla', '#/campeonato', 'Tabla'], ['duelo', '#/estadisticas', 'Duelo'], ['calc', '#/calculadora', 'Calculadora']]
+  .map(([k, h, l]) => `<a href="${h}" ${k === on ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 
 /** Silueta del circuito de una fecha. @param {number} round @param {string} [cls] */
 export function track(round, cls = '') {
@@ -43,7 +52,7 @@ export function track(round, cls = '') {
   return p ? `<svg class="track ${cls}" viewBox="0 0 200 120" aria-hidden="true"><path d="${p}"/></svg>` : '';
 }
 
-/** @param {{key:string, name:string, team?:string, code?:string}} d @param {boolean} [showTeam] */
+/** @param {{key:string, name:string, team?:string, code?:string, number?:number|null}} d @param {boolean} [showTeam] */
 export function driverCell(d, showTeam = true) {
   return `<span class="drv">${avatar(d)}<span><span class="nm">${esc(d.name)}</span>${showTeam ? `<br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span>` : ''}</span></span>`;
 }

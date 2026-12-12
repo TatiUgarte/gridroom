@@ -43,7 +43,7 @@ export function home(main) {
       <div style="display:grid;gap:20px;align-content:start">
         <section class="panel">${status}</section>
         <section class="panel" aria-labelledby="h-top">
-          <div class="row" style="justify-content:space-between"><h3 id="h-top">Campeonato</h3><span class="small"><a class="muted" href="#/calculadora">Calculadora</a> · <a class="muted" href="#/campeonato">Ver todo</a></span></div>
+          <div class="row" style="justify-content:space-between"><h3 id="h-top">Campeonato</h3><span class="small"><a class="muted" href="#/estadisticas">Duelo</a> · <a class="muted" href="#/calculadora">Calculadora</a> · <a class="muted" href="#/campeonato">Ver todo</a></span></div>
           ${m.started ? `<table class="t"><tbody>${top}</tbody></table>` : `<p class="small muted" style="margin:6px 0 0">Arranca con ${esc(m.calendar[0].short)}. Hasta entonces, los 22 pilotos están en 0.</p>`}
         </section>
       </div>

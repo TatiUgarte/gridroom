@@ -72,7 +72,7 @@ const rowOf = (x) => {
   return {
     key: driverKey(fam), name: `${x.Driver.givenName} ${fam}`, code: x.Driver.code ?? fam.slice(0, 3).toUpperCase(),
     team: teamKey(x.Constructor?.constructorId ?? x.Constructors?.[0]?.constructorId ?? '', x.Constructor?.name ?? x.Constructors?.[0]?.name ?? ''),
-    pos: Number(x.position) || 0, pts: Number(x.points) || 0, status: x.status,
+    number: Number(x.number) || null, pos: Number(x.position) || 0, pts: Number(x.points) || 0, status: x.status,
   };
 };
 
@@ -102,11 +102,17 @@ export async function fetchSeason() {
   for (const x of dl) teamOf.set(driverKey(x.Driver.familyName), teamKey(x.Constructors?.at(-1)?.constructorId ?? '', x.Constructors?.at(-1)?.name ?? ''));
   for (const r of [...nRaces, ...nSprints]) for (const row of r.rows) teamOf.set(row.key, row.team);
 
+  // Número de auto: el último usado en carrera; si no corrió, el de la grilla 2027 y después el permanente.
+  /** @type {Map<string,number>} */
+  const numOf = new Map();
+  for (const d of SEED_DRIVERS) numOf.set(driverKey(familyOf(d.name)), d.number);
+  for (const r of [...nRaces, ...nSprints, ...nQuali]) for (const row of r.rows) if (row.number) numOf.set(row.key, row.number);
+
   const apiDrivers = drivers.DriverTable.Drivers ?? [];
   const provisionalGrid = apiDrivers.length === 0;
   const entrants = provisionalGrid
-    ? SEED_DRIVERS.map((d) => ({ key: driverKey(familyOf(d.name)), name: d.name, family: familyOf(d.name), code: d.code, team: d.team, provisional: true }))
-    : apiDrivers.map((/** @type {any} */ d) => ({ key: driverKey(d.familyName), name: `${d.givenName} ${d.familyName}`, family: d.familyName, code: d.code ?? d.familyName.slice(0, 3).toUpperCase(), team: teamOf.get(driverKey(d.familyName)) ?? '' }));
+    ? SEED_DRIVERS.map((d) => ({ key: driverKey(familyOf(d.name)), name: d.name, family: familyOf(d.name), code: d.code, team: d.team, number: d.number, provisional: true }))
+    : apiDrivers.map((/** @type {any} */ d) => ({ key: driverKey(d.familyName), name: `${d.givenName} ${d.familyName}`, family: d.familyName, code: d.code ?? d.familyName.slice(0, 3).toUpperCase(), team: teamOf.get(driverKey(d.familyName)) ?? '', number: numOf.get(driverKey(d.familyName)) ?? (Number(d.permanentNumber) || null) }));
   const apiTeams = constructors.ConstructorTable.Constructors ?? [];
   const teams = apiTeams.length
     ? apiTeams.map((/** @type {any} */ c) => { const k = teamKey(c.constructorId, c.name); return { key: k, name: teamInfo(k).name === k ? c.name : teamInfo(k).name }; })
