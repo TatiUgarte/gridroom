@@ -31,6 +31,9 @@ export function light(hex) {
   return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150;
 }
 
+/** Copito fijo al lado de Norris (está freezado). @param {string} key */
+export const flake = (key) => (key === 'norris' ? '<span class="flake-s" aria-hidden="true">❄️</span>' : '');
+
 /** Número de auto del piloto (o null si no se conoce). @param {{key:string, number?:number|null}} d */
 export const carNumber = (d) => d.number ?? SEED_NUMBERS[d.key] ?? null;
 
@@ -54,7 +57,7 @@ export function track(round, cls = '') {
 
 /** @param {{key:string, name:string, team?:string, code?:string, number?:number|null}} d @param {boolean} [showTeam] */
 export function driverCell(d, showTeam = true) {
-  return `<span class="drv" data-drv="${esc(d.key)}">${avatar(d)}<span><span class="nm">${esc(d.name)}</span>${showTeam ? `<br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span>` : ''}</span></span>`;
+  return `<span class="drv" data-drv="${esc(d.key)}">${avatar(d)}<span><span class="nm">${esc(d.name)}${flake(d.key)}</span>${showTeam ? `<br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span>` : ''}</span></span>`;
 }
 
 /** @param {string} key */

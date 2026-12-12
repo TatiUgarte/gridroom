@@ -93,7 +93,7 @@ function gpForm(box, ev) {
   const dl = gpDeadlines(ev);
   const poleClosed = isClosed(dl.pole, t), raceClosed = isClosed(dl.race, t);
   const mine = S.me.gp[String(ev.round)] ?? {};
-  const opts = (/** @type {string|undefined} */ sel) => `<option value="">Elegí un piloto</option>` + m.drivers.slice().sort((a, b) => a.name.localeCompare(b.name)).map((d) => `<option value="${esc(d.key)}" ${d.key === sel ? 'selected' : ''}>${esc(d.name)}</option>`).join('');
+  const opts = (/** @type {string|undefined} */ sel) => `<option value="">Elegí un piloto</option>` + m.drivers.slice().sort((a, b) => a.name.localeCompare(b.name)).map((d) => `<option value="${esc(d.key)}" ${d.key === sel ? 'selected' : ''}>${esc(d.name)}${d.key === 'norris' ? ' ❄️' : ''}</option>`).join('');
   const pod = mine.podium ?? [];
   box.innerHTML = `
     <h3>Tu pronóstico del GP</h3>

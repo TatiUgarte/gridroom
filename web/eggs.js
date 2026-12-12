@@ -21,16 +21,6 @@ export function egg(text) {
   toast(text);
 }
 
-/** Copito de nieve al lado del apellido de Norris, unos segundos. @param {Element} el */
-function freeze(el) {
-  const name = el.querySelector('.nm, .ln') ?? el;
-  if (name.querySelector('.flake')) return;
-  const f = document.createElement('span');
-  f.className = 'flake'; f.textContent = '❄️'; f.setAttribute('aria-hidden', 'true');
-  name.append(f);
-  setTimeout(() => f.remove(), 3000);
-}
-
 /** Luces de largada: cinco rojas que se encienden y se apagan juntas. */
 function lightsOut() {
   if (document.querySelector('.lights')) return;
@@ -54,7 +44,6 @@ export function installEggs() {
     const el = t.closest('[data-drv]');
     const key = el instanceof HTMLElement ? String(el.dataset.drv) : '';
     if (!DRIVER[key]) return;
-    if (key === 'norris' && el) freeze(el);
     egg(DRIVER[key]);
   });
 

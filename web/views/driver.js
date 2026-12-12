@@ -3,7 +3,7 @@ import { S } from '../store.js';
 import { teamInfo } from '../../lib/util.js';
 import { calculate } from '../../lib/championship.js';
 import { driverStats } from '../../lib/stats.js';
-import { esc, carNumber, empty, fitText } from '../ui.js';
+import { esc, carNumber, empty, fitText, flake } from '../ui.js';
 import { chart } from './stats.js';
 
 /** @param {HTMLElement} main @param {string[]} params */
@@ -28,7 +28,7 @@ export function driver(main, params) {
       </div>
       <div class="dhero-name">
         <span class="fn">${esc(first)}</span>
-        <h1 class="ln" style="--len:${last.length}">${esc(last)}</h1>
+        <h1 class="ln" style="--len:${last.length}">${esc(last)}${flake(D.key)}</h1>
         <div class="chips"><span><i></i>${esc(teamInfo(D.team).name)}</span><span>${n == null ? '' : `#${n} · `}${esc(D.code)}</span></div>
       </div>
     </section>

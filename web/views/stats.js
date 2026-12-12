@@ -2,7 +2,7 @@
 import { S } from '../store.js';
 import { teamInfo } from '../../lib/util.js';
 import { pointsSeries, driverStats, headToHead, niceScale } from '../../lib/stats.js';
-import { esc, carNumber, champTabs, light, fitText } from '../ui.js';
+import { esc, carNumber, champTabs, light, fitText, flake } from '../ui.js';
 
 /** Otro tono del mismo color, para distinguir a dos compañeros. @param {string} hex */
 function shade(hex) {
@@ -38,14 +38,14 @@ export function stats(main, params) {
     const sa = driverStats(m, a), sb = driverStats(m, b), h2h = headToHead(m, a, b);
 
     const opts = (/** @type {string} */ sel, /** @type {string} */ other) => list.map((d) =>
-      `<option value="${esc(d.key)}" ${d.key === sel ? 'selected' : ''} ${d.key === other ? 'disabled' : ''}>${d.pos}. ${esc(d.name)}</option>`).join('');
+      `<option value="${esc(d.key)}" ${d.key === sel ? 'selected' : ''} ${d.key === other ? 'disabled' : ''}>${d.pos}. ${esc(d.name)}${d.key === 'norris' ? ' ❄️' : ''}</option>`).join('');
     const side = (/** @type {typeof A} */ D, /** @type {string} */ c, /** @type {'l'|'r'} */ s, /** @type {string} */ other) => {
       const [first, ...rest] = D.name.split(' ');
       const last = rest.join(' ') || first;
       const n = carNumber(D);
       const meta = [esc(teamInfo(D.team).name), n == null ? '' : String(n)];
       return `<label class="pick ${s}" style="--c:${esc(c)}" data-drv="${esc(D.key)}">
-        <span class="fn">${esc(first)}</span><span class="ln" style="--len:${len}">${esc(last)}</span>
+        <span class="fn">${esc(first)}</span><span class="ln" style="--len:${len}">${esc(last)}${flake(D.key)}</span>
         <span class="meta">${(s === 'r' ? meta.reverse() : meta).filter(Boolean).join(' <i>|</i> ')}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span>
         <select aria-label="Cambiar piloto ${s === 'l' ? 'de la izquierda' : 'de la derecha'}" data-side="${s}">${opts(D.key, other)}</select>
       </label>`;
@@ -63,8 +63,8 @@ export function stats(main, params) {
       <section class="panel" style="margin-top:14px" aria-labelledby="h-evo">
         <h3 id="h-evo">Evolución de puntos</h3>
         <div class="pts2">
-          <div><b>${sa.pts}<small> pts</small></b><span><i style="background:${esc(ca)}"></i>${esc(A.name)}</span></div>
-          <div><b>${sb.pts}<small> pts</small></b><span><i style="background:${esc(cb)}"></i>${esc(B.name)}</span></div>
+          <div><b>${sa.pts}<small> pts</small></b><span><i style="background:${esc(ca)}"></i>${esc(A.name)}${flake(a)}</span></div>
+          <div><b>${sb.pts}<small> pts</small></b><span><i style="background:${esc(cb)}"></i>${esc(B.name)}${flake(b)}</span></div>
         </div>
         ${chart(m, [[a, ca], [b, cb]], Math.min(900, Math.max(300, box.clientWidth - 38)))}
       </section>

@@ -58,7 +58,7 @@ export function calculator(main, params = []) {
     const st = isD ? m.drivers : m.teams;
     if (!st.some((c) => c.key === key)) key = st[0].key;
     const sel = /** @type {HTMLSelectElement} */ (document.getElementById('csel'));
-    sel.innerHTML = st.map((c) => `<option value="${esc(c.key)}" ${c.key === key ? 'selected' : ''}>${c.pos}. ${esc(c.name)} (${c.pts})</option>`).join('');
+    sel.innerHTML = st.map((c) => `<option value="${esc(c.key)}" ${c.key === key ? 'selected' : ''}>${c.pos}. ${esc(c.name)}${c.key === 'norris' ? ' ❄️' : ''} (${c.pts})</option>`).join('');
     const r = calculate(key, list, m.rem, kind);
     const meName = esc(r.me.name), L = r.leader;
     const nextName = roundName(r.next?.round ?? null);
