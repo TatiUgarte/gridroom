@@ -3,7 +3,7 @@ import { seasonLock, isClosed, gpDeadlines, raceStart } from '../../lib/calendar
 import { scoreSeason } from '../../lib/scoring.js';
 import { currentOrder } from '../../lib/model.js';
 import { teamInfo } from '../../lib/util.js';
-import { esc, dayTime, avatar, toast, empty, track, flake } from '../ui.js';
+import { esc, dayTime, avatar, toast, empty, track, flake, FAITH } from '../ui.js';
 import { sortable } from '../sortable.js';
 import { loginForm } from './account.js';
 
@@ -27,7 +27,7 @@ export function predictions(main) {
   let tOrder = fit(mine?.teams, allT) ?? order.teams.filter((k) => allT.includes(k));
   const changedGrid = mine && (mine.drivers.length !== dOrder.length || mine.drivers.some((/** @type {string} */ k, /** @type {number} */ i) => k !== dOrder[i]));
 
-  const dRender = (/** @type {string} */ k) => { const d = m.driver(k); return d ? `<span class="drv">${avatar(d)}<span><span class="nm">${esc(d.name)}${flake(k)}</span><br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span></span></span>` : esc(k); };
+  const dRender = (/** @type {string} */ k) => { const d = m.driver(k); return d ? `<span class="drv">${avatar(d)}<span><span class="nm">${esc(d.name)}${flake(k)}${k === 'alonso' && dOrder[0] === 'alonso' ? FAITH : ''}</span><br><span class="tm">${esc(teamInfo(d.team ?? '').name)}</span></span></span>` : esc(k); };
   const tRender = (/** @type {string} */ k) => `<span class="tc" style="--tc:${esc(teamInfo(k).color)}"></span>${esc(teamInfo(k).name)}`;
 
   const score = locked && mine && m.started ? scoreSeason(mine, order) : null;
@@ -44,7 +44,7 @@ export function predictions(main) {
       ${changedGrid && !locked ? '<p class="msg err">La grilla cambió desde que guardaste: revisá el orden y volvé a guardar.</p>' : ''}
       ${locked && !mine ? empty('No cargaste pronóstico de temporada', ' Ya cerró. Todavía podés jugar los pronósticos por GP.') : `
       <div class="grid2 even" style="margin-top:14px">
-        <div><h3>Pilotos <span class="faith" id="faith" ${dOrder[0] === 'alonso' ? '' : 'hidden'}>Fe ciega 🙏</span></h3>${locked ? '' : '<p class="small dim" style="margin:0 0 8px">Arrastrá desde la manija o usá las flechas.</p>'}<ol class="sort" id="sd"></ol></div>
+        <div><h3>Pilotos</h3>${locked ? '' : '<p class="small dim" style="margin:0 0 8px">Arrastrá desde la manija o usá las flechas.</p>'}<ol class="sort" id="sd"></ol></div>
         <div><h3>Constructores</h3>${locked ? '' : '<p class="small dim" style="margin:0 0 8px">&nbsp;</p>'}<ol class="sort" id="st"></ol></div>
       </div>
       ${locked ? '' : `<div class="sticky-save"><button class="btn" id="psave">${mine ? 'Guardar cambios' : 'Guardar pronóstico'}</button><span class="msg" id="pmsg" role="status" style="margin:0">${mine ? `Último guardado: ${dayTime(mine.saved)}` : 'Todavía no guardaste.'}</span></div>`}`}
@@ -63,9 +63,7 @@ export function predictions(main) {
   const dp = pointsOf('drivers'), tp = pointsOf('teams');
   const withPts = (/** @type {(k:string)=>string} */ f, /** @type {Record<string, {actual:number|null, points:number}>} */ p) => (/** @type {string} */ k) =>
     `${f(k)}${p[k] ? `<span class="small ${p[k].points === 5 ? 'hit' : 'muted'}" style="float:right">hoy ${p[k].actual ?? '–'}.º · ${p[k].points}</span>` : ''}`;
-  // Alonso 1.º en el pronóstico: queda el cartelito fijo mientras siga ahí.
-  const faith = () => { const f = document.getElementById('faith'); if (f) f.hidden = dOrder[0] !== 'alonso'; };
-  const sd = sortable(/** @type {HTMLOListElement} */ (document.getElementById('sd')), dOrder, locked ? withPts(dRender, dp) : dRender, { locked, onChange: (l) => { dOrder = l; faith(); dirty(); } });
+  const sd = sortable(/** @type {HTMLOListElement} */ (document.getElementById('sd')), dOrder, locked ? withPts(dRender, dp) : dRender, { locked, onChange: (l) => { dOrder = l; dirty(); } });
   const sT = sortable(/** @type {HTMLOListElement} */ (document.getElementById('st')), tOrder, locked ? withPts(tRender, tp) : tRender, { locked, onChange: (l) => { tOrder = l; dirty(); } });
   if (locked) return;
   const msg = /** @type {HTMLElement} */ (document.getElementById('pmsg'));

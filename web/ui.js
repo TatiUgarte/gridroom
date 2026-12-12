@@ -34,6 +34,9 @@ export function light(hex) {
 /** Copito fijo al lado de Norris (está freezado). @param {string} key */
 export const flake = (key) => (key === 'norris' ? '<span class="flake-s" aria-hidden="true">❄️</span>' : '');
 
+/** Etiqueta «Fe ciega» (Alonso puesto primero). */
+export const FAITH = '<span class="faith">Fe ciega 🙏</span>';
+
 /** Número de auto del piloto (o null si no se conoce). @param {{key:string, number?:number|null}} d */
 export const carNumber = (d) => d.number ?? SEED_NUMBERS[d.key] ?? null;
 

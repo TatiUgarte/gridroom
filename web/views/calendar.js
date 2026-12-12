@@ -1,6 +1,6 @@
 import { S, now, api } from '../store.js';
 import { currentEvent, sessionStatus, raceStart, gpDeadlines, isClosed } from '../../lib/calendar.js';
-import { esc, day, time, date, dayTime, sessionLabel, driverCell, empty, tabs, toast, track } from '../ui.js';
+import { esc, day, time, date, dayTime, sessionLabel, driverCell, empty, tabs, toast, track, FAITH } from '../ui.js';
 
 /** ¿Cae de madrugada en Uruguay (0 a 6 h)? @param {string|null} t */
 const early = (t) => t != null && Number(time(t).slice(0, 2)) < 6;
@@ -101,12 +101,17 @@ function gpForm(box, ev) {
     <form id="gpf">
       <label class="f" for="g-pole">Pole position <span class="dim">· 3 pts</span></label>
       <select class="f" id="g-pole" ${poleClosed ? 'disabled' : ''}>${opts(mine.pole)}</select>
-      ${[0, 1, 2].map((i) => `<label class="f" for="g-p${i}">${['Ganador · 5 pts + 3 si acertás el puesto', '2.º puesto · 3 pts exacto, 1 si sube al podio', '3.º puesto · 3 pts exacto, 1 si sube al podio'][i]}</label><select class="f" id="g-p${i}" ${raceClosed ? 'disabled' : ''}>${opts(pod[i])}</select>`).join('')}
+      ${[0, 1, 2].map((i) => `<label class="f" for="g-p${i}">${['Ganador · 5 pts + 3 si acertás el puesto', '2.º puesto · 3 pts exacto, 1 si sube al podio', '3.º puesto · 3 pts exacto, 1 si sube al podio'][i]}${i === 0 ? `<span id="gfaith" ${pod[0] === 'alonso' ? '' : 'hidden'}>${FAITH}</span>` : ''}</label><select class="f" id="g-p${i}" ${raceClosed ? 'disabled' : ''}>${opts(pod[i])}</select>`).join('')}
       <label class="f" for="g-sc">¿Sale el Safety Car? <span class="dim">· 2 pts (el virtual no cuenta)</span></label>
       <select class="f" id="g-sc" ${raceClosed ? 'disabled' : ''}><option value="">Elegí</option><option value="1" ${mine.sc === true ? 'selected' : ''}>Sí</option><option value="0" ${mine.sc === false ? 'selected' : ''}>No</option></select>
       ${raceClosed ? '<p class="msg">Este GP ya cerró. Los puntos aparecen en tu liga.</p>' : `<button class="btn" style="margin-top:16px;width:100%">Guardar pronóstico</button><p class="msg" id="gmsg" role="status">${mine.saved ? `Guardado ${dayTime(mine.saved)}` : ''}</p>`}
     </form>`;
   const f = /** @type {HTMLFormElement} */ (document.getElementById('gpf'));
+  // Alonso como ganador: queda la etiqueta «Fe ciega» al lado.
+  document.getElementById('g-p0')?.addEventListener('change', (e) => {
+    const g = document.getElementById('gfaith');
+    if (g) g.hidden = /** @type {HTMLSelectElement} */ (e.target).value !== 'alonso';
+  });
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = /** @type {HTMLElement} */ (document.getElementById('gmsg'));
