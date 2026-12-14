@@ -47,7 +47,8 @@ export function home(main) {
           ${m.started ? `<table class="t"><tbody>${top}</tbody></table>` : `<p class="small muted" style="margin:6px 0 0">Arranca con ${esc(m.calendar[0].short)}. Hasta entonces, los 22 pilotos están en 0.</p>`}
         </section>
       </div>
-    </div>`;
+    </div>
+    ${matchMedia('(display-mode: standalone)').matches ? '' : '<p class="small" style="margin-top:18px"><a class="muted" href="#/instalar">Instalar GRIDROOM y el widget del calendario en el celular →</a></p>'}`;
 
   if (!ns) return;
   const tick = () => {

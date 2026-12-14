@@ -10,6 +10,7 @@ import { driver } from './views/driver.js';
 import { predictions } from './views/predict.js';
 import { leagues, league } from './views/leagues.js';
 import { account, rules } from './views/account.js';
+import { install } from './views/install.js';
 
 /** @typedef {(main:HTMLElement, params:string[]) => (void|(() => void)|Promise<void|(() => void)>)} View */
 
@@ -27,6 +28,7 @@ const routes = [
   [/^\/liga\/([\w-]+)$/, league, 'Liga'],
   [/^\/cuenta$/, account, 'Cuenta'],
   [/^\/reglas$/, rules, 'Reglas'],
+  [/^\/instalar$/, install, 'Instalar'],
 ];
 
 const main = /** @type {HTMLElement} */ (document.getElementById('app'));
